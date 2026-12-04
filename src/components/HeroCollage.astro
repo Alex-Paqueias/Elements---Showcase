@@ -1,0 +1,21 @@
+---
+// Colagem do hero inspirada na referência: janelas de navegador sobre formas
+// inclinadas. Mostra capas reais quando há projetos; senão, blocos abstratos.
+import type { ProjectImage } from '../lib/project-schema';
+interface Props { images: ProjectImage[] }
+const { images } = Astro.props;
+const slots = [0, 1, 2].map((i) => images[i]);
+---
+<div class="collage" aria-hidden="true">
+  <div class="collage__shape collage__shape--a"></div>
+  <div class="collage__shape collage__shape--b"></div>
+  <div class="collage__shape collage__shape--c"></div>
+  {slots.map((img, i) => (
+    <div class={`window window--${i + 1}`}>
+      <div class="window__bar"><i></i><i></i><i></i></div>
+      {img ? <img src={img.src} alt="" width="640" height="400" loading="eager" /> : <div class="window__placeholder"><span></span></div>}
+    </div>
+  ))}
+  <div class="stripes collage__stripes"><span></span><span></span><span></span><span></span></div>
+  <svg class="pixel-plus collage__plus" viewBox="0 0 30 30" fill="currentColor"><path d="M10 0h10v10h10v10H20v10H10V20H0V10h10z" /></svg>
+</div>

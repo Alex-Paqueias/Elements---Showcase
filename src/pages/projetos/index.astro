@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllProjects, countByCategory } from '../../lib/projects';
+import { useT, categoryOrder } from '../../i18n';
+
+const t = useT();
+const projects = getAllProjects();
+const counts = countByCategory();
+const countLabel = (n: number) => (n === 1 ? t.catalog.resultsOne : t.catalog.resultsMany.replace('{n}', String(n)));
+---
+<BaseLayout title={t.catalog.title} description={t.catalog.lead}>
+  <div class="container">
+    <header class="page-head">
+      <h1>{t.catalog.title}</h1>
+      <p>{t.catalog.lead}</p>
+    </header>
+
+    {projects.length === 0 ? (
+      <div class="empty">
+        <h2>{t.catalog.emptyTitle}</h2>
+        <p>{t.catalog.emptyText}</p>
+      </div>
+    ) : (
+      <div data-catalog data-label-one={t.catalog.resultsOne} data-label-many={t.catalog.resultsMany}>
+        <div class="toolbar">
+          <form class="search" role="search" onsubmit="return false">
+            <label class="visually-hidden" for="busca">{t.catalog.searchLabel}</label>
+            <Icon name="search" />
+            <input id="busca" type="search" name="q" placeholder={t.catalog.searchPlaceholder} autocomplete="off" data-search-input />
+          </form>
+          <ul class="pills" aria-label={t.catalog.filterLabel} data-filters>
+            <li><button class="pill" type="button" data-filter="" aria-pressed="true">{t.catalog.all}</button></li>
+            {categoryOrder.filter((c) => counts[c] > 0).map((c) => (
+              <li><button class="pill" type="button" data-filter={c} aria-pressed="false">{t.categories[c]} <span class="pill__count">{counts[c]}</span></button></li>
+            ))}
+          </ul>
+          <p class="results-count" aria-live="polite" data-results>{countLabel(projects.length)}</p>
+        </div>
+
+        <ul class="card-grid" data-grid>
+          {projects.map((p, i) => <ProjectCard project={p} headingLevel="h2" eager={i < 3} />)}
+        </ul>
+
+        <div class="empty" data-no-results hidden>
+          <h2>{t.catalog.noResultsTitle}</h2>
+          <p>{t.catalog.noResultsText}</p>
+          <button class="btn btn--outline" type="button" data-clear>{t.catalog.clear}</button>
+        </div>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  // Busca e filtro no navegador. Sem JS, todos os projetos continuam visíveis.
+  const root = document.querySelector<HTMLElement>('[data-catalog]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('[data-search-input]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    const results = root.querySelector<HTMLElement>('[data-results]')!;
+    const noResults = root.querySelector<HTMLElement>('[data-no-results]')!;
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const valid = new Set(buttons.map((b) => b.dataset.filter));
+
+    let category = '';
+
+    const apply = (updateUrl = true) => {
+      const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const card of cards) {
+        const text = card.dataset.search ?? '';
+        const show = (!category || card.dataset.category === category) && terms.every((term) => text.includes(term));
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
+      const label = visible === 1 ? root.dataset.labelOne! : root.dataset.labelMany!.replace('{n}', String(visible));
+      results.textContent = label;
+      noResults.hidden = visible > 0;
+      grid.hidden = visible === 0;
+
+      if (updateUrl) {
+        const params = new URLSearchParams();
+        if (category) params.set('categoria', category);
+        if (input.value.trim()) params.set('q', input.value.trim());
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const fromUrl = params.get('categoria') ?? '';
+    category = valid.has(fromUrl) ? fromUrl : '';
+    input.value = params.get('q') ?? '';
+
+    input.addEventListener('input', () => apply());
+    buttons.forEach((b) => b.addEventListener('click', () => { category = b.dataset.filter ?? ''; apply(); }));
+    root.querySelector('[data-clear]')?.addEventListener('click', () => { input.value = ''; category = ''; apply(); input.focus(); });
+
+    apply(false);
+  }
+</script>

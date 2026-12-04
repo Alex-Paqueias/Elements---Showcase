@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCollage from '../components/HeroCollage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import { getAllProjects, getFeaturedProjects, getRecentProjects } from '../lib/projects';
+import { useT, routesFor } from '../i18n';
+
+const t = useT();
+const routes = routesFor();
+const all = getAllProjects();
+const featured = getFeaturedProjects().slice(0, 3);
+const featuredSlugs = new Set(featured.map((p) => p.slug));
+// "Recentes" não repete o que já está em destaque.
+const recent = getRecentProjects(12).filter((p) => !featuredSlugs.has(p.slug)).slice(0, 6);
+const heroImages = (featured.length ? featured : all).slice(0, 3).map((p) => p.cover);
+---
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="grid-deco hero__grid-left" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">{t.home.eyebrow}</p>
+        <h1 id="hero-title">
+          {t.home.titleStart}
+          <span class="hl">{t.home.titleHighlight}</span>
+          <svg class="spark hero__spark" viewBox="0 0 46 46" fill="currentColor" aria-hidden="true"><path d="M6 30l8-24 5 2-8 24zM22 34l16-22 4 3-16 22zM28 42l14-6 2 4-14 6z" /></svg>
+        </h1>
+        <p class="hero__lead">{t.home.lead}</p>
+        <a class="btn" href={routes.projects}>{t.home.cta} <Icon name="arrow" /></a>
+      </div>
+      <HeroCollage images={heroImages} />
+    </div>
+  </section>
+
+  {all.length === 0 ? (
+    <section class="section">
+      <div class="container">
+        <div class="empty">
+          <h2>{t.home.emptyTitle}</h2>
+          <p>{t.home.emptyText}</p>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <>
+      {featured.length > 0 && (
+        <section class="section" aria-labelledby="featured-title">
+          <div class="container">
+            <div class="section__head">
+              <h2 class="section-title" id="featured-title">{t.home.featured}</h2>
+            </div>
+            <ul class="card-grid">
+              {featured.map((p) => <ProjectCard project={p} />)}
+            </ul>
+          </div>
+        </section>
+      )}
+      {recent.length > 0 && (
+        <section class="section" aria-labelledby="recent-title">
+          <div class="container">
+            <div class="section__head">
+              <h2 class="section-title" id="recent-title">{t.home.recent}</h2>
+              <a class="link-arrow" href={routes.projects}>{t.home.seeAll} <Icon name="arrow" /></a>
+            </div>
+            <ul class="card-grid">
+              {recent.map((p) => <ProjectCard project={p} />)}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
+  )}
+</BaseLayout>

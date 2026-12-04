@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllProjects } from '../../lib/projects';
+import type { Project } from '../../lib/project-schema';
+import { useT, routesFor, formatDate } from '../../i18n';
+
+export function getStaticPaths() {
+  return getAllProjects().map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const t = useT();
+const routes = routesFor();
+---
+<BaseLayout title={p.title} description={p.description} image={p.cover.src}>
+  <div class="container">
+    <a class="back-link" href={routes.projects}><Icon name="arrow-left" /> {t.project.back}</a>
+
+    <div class="project-cover">
+      <div class="project-cover__shape" aria-hidden="true"></div>
+      <img src={p.cover.src} alt={p.cover.alt} width="1400" height="600" loading="eager" />
+    </div>
+
+    <div class="project-layout">
+      <article class="project-head">
+        <span class="badge">{t.categories[p.category]}</span>
+        <h1>{p.title}</h1>
+        <p class="project-meta">{t.project.publishedOn} <time datetime={p.publishedAt}>{formatDate(p.publishedAt)}</time></p>
+        {p.isExample && <p class="notice">{t.project.example}</p>}
+        <p class="project-desc">{p.description}</p>
+
+        <section class="project-block" aria-labelledby="objetivo">
+          <h2 id="objetivo">{t.project.objective}</h2>
+          <p>{p.objective}</p>
+        </section>
+
+        {p.gallery.length > 0 && (
+          <section class="project-block" aria-labelledby="galeria">
+            <h2 id="galeria">{t.project.gallery}</h2>
+            <ul class="gallery">
+              {p.gallery.map((img) => (
+                <li><a href={img.src} target="_blank" rel="noopener"><img src={img.src} alt={img.alt} width="800" height="500" loading="lazy" decoding="async" /></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div class="project-actions">
+          {p.links.demo && (
+            <a class="btn" href={p.links.demo} target="_blank" rel="noopener noreferrer">
+              <Icon name="external" /> {t.project.openDemo}<span class="visually-hidden"> {t.project.newTab}</span>
+            </a>
+          )}
+          <a class:list={['btn', p.links.demo && 'btn--outline']} href={p.links.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="code" /> {t.project.openCode}<span class="visually-hidden"> {t.project.newTab}</span>
+          </a>
+        </div>
+      </article>
+
+      <aside class="project-aside">
+        <section class="project-block" aria-labelledby="tecnologias">
+          <h2 id="tecnologias">{t.project.technologies}</h2>
+          <ul class="chips">{p.technologies.map((tech) => <li class="chip">{tech}</li>)}</ul>
+        </section>
+
+        <section class="project-block" aria-labelledby="integrantes">
+          <h2 id="integrantes">{t.project.members}</h2>
+          <ul class="members">
+            {p.students.map((s) => (
+              <li class="member"><span class="member__name">{s.name}</span><span class="member__role">{s.role}</span></li>
+            ))}
+            <li class="member member--teacher">
+              <span class="member__name">{p.teacher.name}</span>
+              <span class="member__role">{t.project.teacher} · {p.teacher.role}</span>
+            </li>
+          </ul>
+        </section>
+
+        {p.tags.length > 0 && (
+          <section class="project-block" aria-labelledby="tags">
+            <h2 id="tags">{t.project.tags}</h2>
+            <ul class="chips">{p.tags.map((tag) => <li class="chip chip--tag">{tag}</li>)}</ul>
+          </section>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

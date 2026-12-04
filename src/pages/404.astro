@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { useT, routesFor } from '../i18n';
+const t = useT();
+const routes = routesFor();
+---
+<BaseLayout title={t.notFound.title}>
+  <div class="container not-found">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1>{t.notFound.title}</h1>
+    <p>{t.notFound.text}</p>
+    <a class="btn" href={routes.projects}>{t.notFound.cta} <Icon name="arrow" /></a>
+  </div>
+</BaseLayout>

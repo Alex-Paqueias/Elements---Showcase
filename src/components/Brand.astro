@@ -1,0 +1,12 @@
+---
+import { useT, routesFor } from '../i18n';
+const t = useT();
+const routes = routesFor();
+---
+<a class="brand" href={routes.home} aria-label={`${t.brand.institute} — ${t.brand.product}, ${t.nav.home}`}>
+  <!-- Ícone oficial, usado sem alterações -->
+  <img src="/images/logo/instituto-elements-icone.png" alt="" width="40" height="40" />
+  <span class="brand__institute">Instituto<br />Elements</span>
+  <span class="brand__divider" aria-hidden="true"></span>
+  <span class="brand__product">{t.brand.product}</span>
+</a>

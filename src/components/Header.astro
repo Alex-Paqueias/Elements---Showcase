@@ -1,0 +1,54 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { useT, routesFor } from '../i18n';
+const t = useT();
+const routes = routesFor();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+const items = [
+  { href: routes.home, label: t.nav.home },
+  { href: routes.projects, label: t.nav.projects },
+  { href: routes.about, label: t.nav.about },
+];
+---
+<header class="site-header" data-header>
+  <div class="container">
+    <Brand />
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle
+      data-label-open={t.nav.openMenu} data-label-close={t.nav.closeMenu}>
+      <span class="visually-hidden" data-nav-label>{t.nav.openMenu}</span>
+      <span data-icon-open><Icon name="menu" /></span>
+      <span data-icon-close hidden><Icon name="close" /></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label={t.nav.label}>
+      <ul>
+        {items.map((i) => (
+          <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const nav = document.getElementById('site-nav');
+  const setOpen = (open: boolean) => {
+    if (!toggle || !nav) return;
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('[data-icon-open]')?.toggleAttribute('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.toggleAttribute('hidden', !open);
+    const label = toggle.querySelector('[data-nav-label]');
+    if (label) label.textContent = (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '';
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+  });
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

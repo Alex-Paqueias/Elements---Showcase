@@ -1,0 +1,47 @@
+{
+  "$comment": "DADOS FICTÍCIOS: aparecem só em desenvolvimento. Não publicar.",
+  "id": "exemplo-site",
+  "slug": "exemplo-site",
+  "title": "Exemplo: Site Informativo",
+  "category": "sites",
+  "tags": [
+    "acessibilidade"
+  ],
+  "featured": true,
+  "description": "Texto de exemplo para testar o layout. Substitua por um projeto real com descrição, objetivo, integrantes e links verdadeiros.",
+  "objective": "Demonstrar como a página de projeto se comporta com conteúdo completo.",
+  "cover": {
+    "src": "/images/projects/exemplo-site/capa.svg",
+    "alt": "Imagem abstrata de exemplo"
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/exemplo-site/imagem-01.svg",
+      "alt": "Imagem abstrata de exemplo para a galeria"
+    }
+  ],
+  "technologies": [
+    "HTML",
+    "CSS"
+  ],
+  "students": [
+    {
+      "name": "Aluno Exemplo A",
+      "role": "Programação"
+    },
+    {
+      "name": "Aluna Exemplo B",
+      "role": "Design e arte"
+    }
+  ],
+  "teacher": {
+    "name": "Professor(a) Exemplo",
+    "role": "Orientação"
+  },
+  "publishedAt": "2026-11-20",
+  "publicationAuthorized": true,
+  "links": {
+    "demo": "https://example.com",
+    "github": "https://github.com/exemplo/exemplo"
+  }
+}

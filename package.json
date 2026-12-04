@@ -1,0 +1,24 @@
+{
+  "name": "elements-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Elements Showcase — Repertório Digital do Instituto Elements",
+  "scripts": {
+    "dev": "astro dev",
+    "importar": "tsx scripts/importar.ts",
+    "check:data": "tsx scripts/check-data.ts",
+    "build": "npm run check:data && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.1.0",
+    "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$comment": "DADOS FICTÍCIOS: aparecem só em desenvolvimento. Não publicar.",
+  "id": "exemplo-educacional",
+  "slug": "exemplo-educacional",
+  "title": "Exemplo: Quiz de Ciências",
+  "category": "educacionais",
+  "tags": [
+    "quiz",
+    "ciências"
+  ],
+  "featured": true,
+  "description": "Texto de exemplo para testar o layout. Substitua por um projeto real com descrição, objetivo, integrantes e links verdadeiros.",
+  "objective": "Demonstrar como a página de projeto se comporta com conteúdo completo.",
+  "cover": {
+    "src": "/images/projects/exemplo-educacional/capa.svg",
+    "alt": "Imagem abstrata de exemplo"
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/exemplo-educacional/imagem-01.svg",
+      "alt": "Imagem abstrata de exemplo para a galeria"
+    }
+  ],
+  "technologies": [
+    "JavaScript",
+    "Astro"
+  ],
+  "students": [
+    {
+      "name": "Aluno Exemplo A",
+      "role": "Programação"
+    },
+    {
+      "name": "Aluna Exemplo B",
+      "role": "Design e arte"
+    }
+  ],
+  "teacher": {
+    "name": "Professor(a) Exemplo",
+    "role": "Orientação"
+  },
+  "publishedAt": "2026-11-12",
+  "publicationAuthorized": true,
+  "links": {
+    "demo": "https://example.com",
+    "github": "https://github.com/exemplo/exemplo"
+  }
+}

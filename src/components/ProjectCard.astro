@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../lib/project-schema';
+import { useT, projectUrl } from '../i18n';
+
+interface Props { project: Project; headingLevel?: 'h2' | 'h3'; eager?: boolean }
+const { project: p, headingLevel = 'h3', eager = false } = Astro.props;
+const t = useT();
+const H = headingLevel;
+
+// Texto usado pela busca do catálogo (sem acentos, minúsculo).
+const searchText = [p.title, p.description, ...p.tags, ...p.technologies, ...p.students.map((s) => s.name), p.teacher.name]
+  .join(' ')
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '')
+  .toLowerCase();
+---
+<li class="card" data-card data-category={p.category} data-search={searchText}>
+  <div class="card__media">
+    <img src={p.cover.src} alt={p.cover.alt} width="800" height="500" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="badge">{t.categoriesSingular[p.category]}</span>
+    {p.isExample && <span class="badge badge--outline card__example">{t.project.example}</span>}
+  </div>
+  <H class="card__title">
+    <a href={projectUrl(p.slug)}>{p.title}</a>
+    <Icon name="arrow" />
+  </H>
+  <p class="card__desc">{p.description}</p>
+</li>

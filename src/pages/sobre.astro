@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { useT, routesFor } from '../i18n';
+const t = useT();
+const routes = routesFor();
+---
+<BaseLayout title={t.about.title} description={t.about.lead}>
+  <div class="container">
+    <header class="page-head">
+      <h1>{t.about.title}</h1>
+    </header>
+    <p class="about-lead">{t.about.lead}</p>
+    <div class="about-grid">
+      {t.about.blocks.map((b) => (
+        <section class="about-card">
+          <h2>{b.heading}</h2>
+          <p>{b.text}</p>
+        </section>
+      ))}
+    </div>
+    <p style="margin-top: var(--s-7)"><a class="btn" href={routes.projects}>{t.about.cta} <Icon name="arrow" /></a></p>
+  </div>
+</BaseLayout>
