@@ -1,0 +1,39 @@
+{
+  "id": "elements",
+  "slug": "elements",
+  "title": "Elements",
+  "category": "jogos",
+  "tags": [
+    "PixelArt",
+    "Elements"
+  ],
+  "featured": true,
+  "description": "Um jogo de batalha entre personagens no qual cada um possui uma habilidade diferentes, sendo elas controlar um dos quatro elementos (fogo, terra, água e ar)",
+  "objective": "Desenvolvimento de um jogo funcional com estilo artístico em pixelArt",
+  "cover": {
+    "src": "/images/projects/elements/capa.png.png",
+    "alt": "Capa do jogo ELEMENTS em pixel art, com Suki, Tenzu, Shira e Raku reunidos diante de uma paisagem fantástica que representa os reinos da Água, do Ar, da Terra e do Fogo."
+  },
+  "gallery": [],
+  "technologies": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "students": [
+    {
+      "name": "Alexssander",
+      "role": "Programador Geral"
+    }
+  ],
+  "teacher": {
+    "name": "Lucas",
+    "role": "Orientação"
+  },
+  "publishedAt": "2026-12-04",
+  "publicationAuthorized": true,
+  "links": {
+    "demo": "https://elements-silk.vercel.app/",
+    "github": "https://github.com/Alex-Paqueias/Elements"
+  }
+}
